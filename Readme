@@ -1,0 +1,135 @@
+# Task Manager REST API
+
+A simple but well-structured **Task Manager backend API** built with Node.js, Express, and MongoDB. This project focuses on clean backend architecture, secure authentication, and user-based task management. It was created mainly for learning real-world backend development patterns and for showcasing on a CV / GitHub.
+
+---
+
+## 🚀 Features
+
+* User registration and login
+* Secure authentication using JWT (Access Token)
+* Password hashing with bcrypt
+* Create, read, update, and delete tasks (CRUD)
+* Tasks are private and user-specific
+* Protected routes using authentication middleware
+* Clean MVC-based project structure
+
+---
+
+## 🛠 Tech Stack
+
+* **Backend:** Node.js, Express.js
+* **Database:** MongoDB, Mongoose
+* **Authentication:** JWT, bcrypt
+* **Tools:** Postman, Git, GitHub
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+│
+├── controllers/     # Request handling logic
+├── models/          # Mongoose schemas
+├── routes/          # API routes
+├── middlewares/     # Auth middleware
+├── utils/           # ApiError, ApiResponse, asyncHandler
+├── DB/              # Database connection
+├── app.js           # Express app setup
+└── index.js         # Server entry point
+```
+
+---
+
+## 🔐 Authentication Flow
+
+* Users register and log in using email and password
+* Passwords are securely hashed before storing in the database
+* On login, a JWT access token is generated
+* Protected routes require a valid token via the `Authorization` header
+
+```
+Authorization: Bearer <access_token>
+```
+
+---
+
+## 📌 API Endpoints (Overview)
+
+### Auth Routes
+
+* `POST /api/users/register` – Register a new user
+* `POST /api/users/login` – Login user
+
+### Task Routes (Protected)
+
+* `POST /api/tasks` – Create a new task
+* `GET /api/tasks` – Get logged-in user's tasks
+* `PUT /api/tasks/:id` – Update a task
+* `DELETE /api/tasks/:id` – Delete a task
+
+---
+
+## ⚙️ Environment Variables
+
+Create a `.env` file in the root directory and add:
+
+```
+PORT=7000
+MONGODB_URI=your_mongodb_connection_string
+ACCESS_TOKEN_SECRET=your_secret_key
+```
+
+---
+
+## ▶️ How to Run Locally
+
+1. Clone the repository
+
+   ```
+   git clone https://github.com/Usman-Nasir94/NodeJs-TaskManager.git
+   ```
+
+2. Install dependencies
+
+   ```
+   npm install
+   ```
+
+3. Start the server
+
+   ```
+   npm run dev
+   ```
+
+Server will start on the port defined in `.env`.
+
+---
+
+## 🧪 Testing
+
+* API endpoints were tested using **Postman**
+* Authentication-protected routes require a valid JWT token
+
+---
+
+## 📌 Notes
+
+* This project focuses on backend logic and API design
+* Frontend is intentionally not included
+* Refresh tokens, pagination, and validation can be added as future improvements
+
+---
+
+## 👤 Author
+
+**Usman Nasir**
+Aspiring MERN Stack Developer
+
+* GitHub: [https://github.com/Usman-Nasir94](https://github.com/Usman-Nasir94)
+* LinkedIn: [https://www.linkedin.com/in/usman-nasir94](https://www.linkedin.com/in/usman-nasir94)
+
+---
+
+Feel free to fork this project or suggest improvements.
